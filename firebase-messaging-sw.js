@@ -40,10 +40,12 @@ importScripts("./fcm-config.js");
       /* الجسم كما هو — لا تقسيم ولا ترجمة هنا (ثنائي اللغة من الباك). */
       var body = n.body || d.body || "";
       var deep = d.deepLink || d.deep_link || fcmOpts.link || "/tracking";
+      /* ★ الأيقونة والشارة من الموقع نفسه (روابط علنية https —
+         المتصفح يحمّلهما وقت العرض، فلا ملفات محلية ولا سيرفر داخلي). */
       self.registration.showNotification(title, {
         body: body,
-        icon: "/logo192.png",
-        badge: "/logo192.png",
+        icon: "/icons/icon-192.png",
+        badge: "/icons/badge-96.png",
         tag: String(d.orderId || d.cartId || "atyab-push"),
         renotify: true,
         data: {
